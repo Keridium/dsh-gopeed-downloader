@@ -31,7 +31,7 @@ from instead. BitTorrent detail (peers, DHT, trackers, seeding) stays with Gopee
 and reads its progress, nothing more.
 
 The agent hands a URL to Gopeed over its loopback HTTP endpoint; Gopeed owns the outbound traffic and the
-files on disk, so nothing passes through the model or a shell. Gopeed's desktop build listens on a random port
+files on disk, so nothing passes through the model or a shell. Gopeed 1.x listens on a random port, 2.0 on `127.0.0.1:9999` by default,
 per launch by default, so the plugin reads the live port from the running process (`port: 0`) unless you pin
 one. See [Configuration](#configuration).
 
@@ -62,7 +62,8 @@ one. See [Configuration](#configuration).
 
 - **DSH**, running, with a profile that can install bundles (the `plugin_manager` tool, or the Web
   **Plugins** page).
-- **[Gopeed](https://gopeed.com/) 1.9.3 or newer**, reachable on `host:port`. Verified against 1.9.3.
+- **[Gopeed](https://gopeed.com/) 1.9.3 or newer**, reachable on `host:port`. Verified against 1.9.3 and
+  against 2.0.0, whose REST API is unchanged.
 - **No Node.js, npm or pnpm is needed to run this plugin.** It is a Cordis plugin inside the DSH host process
   and never shells out to a package manager.
 - **Windows PowerShell 5.1 is enough** -- the process helpers only use `tasklist`, `taskkill`,
@@ -152,8 +153,8 @@ immediately, with no plugin remount and no DSH restart. Every field's hint reads
 - **Config-only, not in the UI:** `timeoutMs` (20000), `portScan` (false) and `webhookNotify` (true). Set them
   in the active profile's `cordis.patch.yml` under `id: gopeed`.
 
-**The port.** Gopeed's desktop build starts on `127.0.0.1:0` -- port **0**, a random port per launch -- with an
-empty token. Leave the plugin's `port` at `0` and it asks Windows which port the live `Gopeed.exe` holds. To pin
+**The port.** Gopeed 1.x starts on `127.0.0.1:0` -- port **0**, a random port per launch. Gopeed 2.0 ships
+`127.0.0.1:9999` instead. Both start with an empty token. Leave the plugin's `port` at `0` and it asks Windows which port the live `Gopeed.exe` holds. To pin
 one instead, open **Gopeed -> Settings -> Advanced -> Protocol**, choose **TCP**, set e.g. `127.0.0.1:9999`, and
 enter the same number in the plugin form. Any concrete number in this README (such as `9999`) is only an
 example. Saving writes the values into `cordis.patch.yml` under `id: gopeed` and takes effect immediately.

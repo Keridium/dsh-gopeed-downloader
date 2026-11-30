@@ -96,7 +96,7 @@ export const inject = ['tools']
  * the user they are seeing a stale UI and need to restart DSH - without this field there is nothing
  * to compare against. A missing or unreadable package.json falls back to the constant below.
  */
-const FALLBACK_VERSION = '0.3.3'
+const FALLBACK_VERSION = '0.3.4'
 
 const PLUGIN_VERSION = (() => {
   try {
@@ -1787,7 +1787,7 @@ export function apply(ctx, config) {
   const SETUP_NOTICE = [
     '[!] Gopeed is not reachable, so this downloader plugin cannot work yet. Three checks fix it - no command line needed:',
     '1) Gopeed must be running. If it is installed but not running (it may have crashed or been closed), start it by double-clicking its icon. Only if it is not installed at all, download the Windows build from https://gopeed.com and install it.',
-    '2) Pin the port: in Gopeed open Settings -> Advanced -> Protocol, keep TCP and set the address to a fixed port, for example 127.0.0.1:9999. Gopeed defaults to port 0, a random port on every launch; the plugin can usually detect it, but pinning removes the guesswork.',
+    '2) Check the port: in Gopeed open Settings -> Advanced -> Protocol, keep TCP. Gopeed 2.0 ships 127.0.0.1:9999; 1.x ships port 0, a random port per launch, so pin one there and use the same number here. Gopeed defaults to port 0, a random port on every launch; the plugin can usually detect it, but pinning removes the guesswork.',
     '3) Token (optional): if you set a token on that same page, enter the same value in DSH -> Plugins -> Installed -> Gopeed downloader -> row gopeed -> Config, with address 127.0.0.1 and the same port, then save.',
     'Tell me when that is done and I will check again.',
   ].join('\n')
@@ -2233,7 +2233,7 @@ export function apply(ctx, config) {
     'Steps: 1) Make sure Gopeed is running: start it if it is installed, or download and install it from ' +
     'https://gopeed.com if it is not. ' +
     '2) In Gopeed open Settings -> Advanced -> Protocol, keep TCP and pin the address to a fixed port such as ' +
-    '127.0.0.1:9999 (Gopeed defaults to port 0, a random port per launch; the plugin can usually detect it, but ' +
+    '127.0.0.1:9999 (Gopeed 1.x defaults to port 0, a random port per launch; 2.0 ships 9999; the plugin can usually detect it, but ' +
     'pinning removes the guesswork). ' +
     '3) If you set a Token on the same page, copy it into the DSH plugin config (Plugins -> Installed -> dsh-gopeed-downloader -> Config). ' +
     '4) Call this tool again to retry.'

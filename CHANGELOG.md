@@ -7,6 +7,27 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries a
 this file is part of the repository that both people and agents read; the Chinese edition of the
 project README lives in [docs/README.zh.md](https://github.com/Keridium/dsh-gopeed-downloader/blob/main/docs/README.zh.md).
 
+## [0.3.4] - 2026-11-30
+
+### Changed
+
+- **Gopeed 2.0.0 is supported and documented.** The 2.0 line replaces the desktop UI, adds FTP, HLS and ed2k,
+  and moves the desktop clients onto a native FFI core. Its REST surface is unchanged -- `/api/v1/info`,
+  `/api/v1/tasks` and `/api/v1/config` answer exactly as before, and `gopeed_process` reports `2.0.0` -- so no
+  client code changed. What did change is the shipped default: **2.0 listens on `127.0.0.1:9999`** where 1.x
+  used `127.0.0.1:0`, a random port per launch. The docs and the setup advice said the random-port behaviour was
+  universal, which is wrong for 2.0 and sent readers chasing a port the plugin did not need to detect.
+- Version requirements, the port walkthrough, the troubleshooting entry that blamed the port, and the
+  terminology note in `docs/AGENTS.md` now distinguish 1.x from 2.0.
+
+### Notes
+
+- Gopeed 2.0 ships its own **MCP endpoint** (9 tools: resolve, create, list, get, status, stats, pause,
+  continue, delete), off by default behind `api.mcpEnable`. It overlaps this plugin's download tools. What it
+  does not do is hand a download to the agent's own runtime: there is no background job, so nothing wakes an
+  idle agent when a transfer ends, and no process diagnosis or launch. Those remain the reason this plugin
+  exists.
+
 ## [0.3.3] - 2026-11-01
 
 ### Fixed

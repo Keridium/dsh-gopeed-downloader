@@ -134,8 +134,8 @@ it is where the file actually landed -- quote it to the user rather than repeati
 - **job** -- a DSH background job tracking one task; id `gopeed-<16 hex>`. Lives in the DSH process, so a DSH
   restart drops it while the download keeps running in Gopeed.
 - **`cfg`** -- the plugin's own settings (save target, host, port, token, webhook mode). Not a tool.
-- **listen address / port / token** -- Gopeed's own settings. The desktop build defaults to a random port per
-  launch, so the plugin's default `port: 0` means "ask the running process".
+- **listen address / port / token** -- Gopeed's own settings. Gopeed 1.x defaults to a random port per launch
+  and 2.0 to `127.0.0.1:9999`; either way the plugin's default `port: 0` means "ask the running process".
 - **webhook** -- an optional outbound push from Gopeed to `http://127.0.0.1:<port>/webhook` when a task ends.
   An enhancement, not a requirement: the tracking job works with the webhook `off`.
 
